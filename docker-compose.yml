@@ -1,0 +1,103 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: scheduler_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_DB: job_scheduler
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d job_scheduler"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: scheduler_api
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgrespassword@postgres:5432/job_scheduler
+      - JWT_SECRET=production-secret-key-1234567890
+      - RATE_LIMIT_PER_MINUTE=100
+      - AI_API_KEY=${AI_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: scheduler_engine
+    restart: always
+    command: python -m app.scheduler.scheduler
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgrespassword@postgres:5432/job_scheduler
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  worker-1:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: scheduler_worker_1
+    restart: always
+    command: python -m app.workers.worker worker-instance-1
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgrespassword@postgres:5432/job_scheduler
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  worker-2:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: scheduler_worker_2
+    restart: always
+    command: python -m app.workers.worker worker-instance-2
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgrespassword@postgres:5432/job_scheduler
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  worker-3:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: scheduler_worker_3
+    restart: always
+    command: python -m app.workers.worker worker-instance-3
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgrespassword@postgres:5432/job_scheduler
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: scheduler_frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
