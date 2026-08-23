@@ -117,6 +117,10 @@ python -m app.workers.worker worker-1
 # Terminal 4: Start Worker Instance 2 (from backend/ directory)
 cd backend
 python -m app.workers.worker worker-2
+
+# Terminal 5: Start Worker Instance 3 (from backend/ directory)
+cd backend
+python -m app.workers.worker worker-3
 ```
 
 #### 3. Frontend Setup
