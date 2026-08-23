@@ -4,7 +4,7 @@ A production-inspired **Distributed Job Scheduler** built with **Python (FastAPI
 
 ---
 
-## 🌟 Key Architecture & Technical Highlights
+##  Key Architecture & Technical Highlights
 
 1. **Atomic Job Claiming (`FOR UPDATE SKIP LOCKED`)**:
    - Uses PostgreSQL transactional row locking to prevent concurrent workers from claiming the same queued job.
@@ -26,13 +26,13 @@ A production-inspired **Distributed Job Scheduler** built with **Python (FastAPI
    - **AI-Generated Failure Summaries** (Bonus #3) with local deterministic heuristic fallback when external LLM API key is unconfigured.
 
 5. **Exactly Three Bonus Features**:
-   - 🛡️ **Role-Based Access Control (RBAC)**: `ADMIN`, `MEMBER`, and `VIEWER` roles enforced via FastAPI dependencies.
-   - ⚡ **API Rate Limiting**: Sliding window rate limiter middleware (100 req/min).
-   - 🤖 **AI Failure Summaries**: Automated diagnostic failure analysis for Dead Letter Queue entries.
+   -  **Role-Based Access Control (RBAC)**: `ADMIN`, `MEMBER`, and `VIEWER` roles enforced via FastAPI dependencies.
+   -  **API Rate Limiting**: Sliding window rate limiter middleware (100 req/min).
+   -  **AI Failure Summaries**: Automated diagnostic failure analysis for Dead Letter Queue entries.
 
 ---
 
-## 🏗️ System Architecture
+##  System Architecture
 
 ```text
                     ┌──────────────────┐
@@ -69,7 +69,7 @@ A production-inspired **Distributed Job Scheduler** built with **Python (FastAPI
 
 ---
 
-## 🚀 Quickstart & Setup Guide
+##  Quickstart & Setup Guide
 
 ### Option 1: Run with Docker Compose (Recommended)
 
@@ -134,7 +134,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ---
 
-## 🧪 Running Automated Tests
+##  Running Automated Tests
 
 The test suite covers unit tests, REST API integration, RBAC, retry policies, DLQ transitions, and a **100 jobs + 5 concurrent worker threads** concurrency benchmark.
 
@@ -145,7 +145,7 @@ The test suite covers unit tests, REST API integration, RBAC, retry policies, DL
 
 ---
 
-## 📚 Technical Documentation Sitemap
+##  Technical Documentation Sitemap
 
 - [Architecture Guide](docs/architecture.md)
 - [Database Schema & ER Diagram](docs/database.md)
